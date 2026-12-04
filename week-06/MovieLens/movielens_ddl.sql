@@ -1,5 +1,5 @@
 CREATE TABLE dim_users (
-    id_users INT AUTO_INCREMENT PRIMARY KEY,
+    id_users INT PRIMARY KEY,
     age INT,
     gender CHAR(1),
     zip_code VARCHAR(255),
@@ -8,14 +8,14 @@ CREATE TABLE dim_users (
 );
 
 CREATE TABLE dim_movies (
-    id_movies INT AUTO_INCREMENT PRIMARY KEY,
+    id_movies INT PRIMARY KEY,
     title VARCHAR(255),
     release_year CHAR(4),
     tags VARCHAR(4000)
 );
 
 CREATE TABLE dim_date (
-    id_date INT AUTO_INCREMENT PRIMARY KEY,
+    id_date INT PRIMARY KEY,
     date DATE NOT NULL,
     day INT NOT NULL,
     week INT NOT NULL,
@@ -24,12 +24,12 @@ CREATE TABLE dim_date (
 );
 
 CREATE TABLE dim_genre (
-    id_genre INT AUTO_INCREMENT PRIMARY KEY,
+    id_genre INT PRIMARY KEY,
     name VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE fact_rating (
-    id_rating INT AUTO_INCREMENT PRIMARY KEY,
+    id_rating INT PRIMARY KEY,
     rating INT(11) NOT NULL,
     dim_users_id_users INT NOT NULL,
     dim_date_id_date INT NOT NULL,
