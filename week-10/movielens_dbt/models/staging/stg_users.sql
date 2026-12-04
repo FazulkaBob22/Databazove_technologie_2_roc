@@ -1,3 +1,4 @@
+-- Active: 1790185795336@@127.0.0.1@5432@movielens_dbt
 SELECT
     TRIM(id)::INT AS user_id,
     TRIM(age)::INT AS age,
