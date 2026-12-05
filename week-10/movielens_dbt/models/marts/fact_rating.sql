@@ -12,7 +12,11 @@ SELECT
     du.user_id,
     dm.movie_id,
     TO_CHAR(r.rated_at, 'YYYYMMDD')::INT AS date_id,
-    TO_CHAR(r.rated_at, 'HH24MISS')::INT AS time_id,
+    (
+    EXTRACT(HOUR FROM r.rated_at)::INT * 3600
+    + EXTRACT(MINUTE FROM r.rated_at)::INT * 60
+    + FLOOR(EXTRACT(SECOND FROM r.rated_at))::INT
+)::INT AS time_id,
     r.rating,
     COUNT(*) OVER (PARTITION BY r.movie_id)::INT AS rating_count,
     (r.rating::NUMERIC / 5 * 100)::INT AS rating_percentage
